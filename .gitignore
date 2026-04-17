@@ -12,8 +12,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Claude / local tooling
-.claude/
+# Claude / local tooling — ignore everything except skill definitions (methodology evidence)
+.claude/*
+!.claude/skills/
 .tmp/
 
 # OS / editors
