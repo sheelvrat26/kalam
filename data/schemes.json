@@ -1,0 +1,517 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "date_compiled": "2026-04-09",
+    "sources": ["MyScheme.gov.in", "pmkisan.gov.in", "pmjay.gov.in", "pmaymis.gov.in", "official ministry portals", "Wikipedia scheme articles"],
+    "note": "Central government schemes only. State-level variations not modeled."
+  },
+  "schemes": [
+    {
+      "scheme_id": "pm_kisan",
+      "name": "PM Kisan Samman Nidhi",
+      "ministry": "Ministry of Agriculture & Farmers' Welfare",
+      "benefit": "₹6,000/year in 3 installments of ₹2,000 each via DBT",
+      "eligibility_rules": [
+        {"field": "occupation", "operator": "eq", "value": "farmer", "criticality": "hard", "source_text": "All land-holding farmer families eligible"},
+        {"field": "land_ownership_acres", "operator": "gt", "value": 0, "criticality": "hard", "source_text": "Landholding farmer families — tenant farmers excluded"},
+        {"field": "income_tax_payer", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Should not have paid income tax in the last assessment year"},
+        {"field": "constitutional_office_holder", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Former and present holders of constitutional posts excluded"},
+        {"field": "monthly_pension_gte_10000", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Retired pensioners with monthly pension of ₹10,000+ excluded"},
+        {"field": "professional_license", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Professionals like doctors, engineers, lawyers, CAs, architects excluded"},
+        {"field": "institutional_landholder", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Institutional landholders not eligible"},
+        {"field": "regular_govt_employee", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Serving or retired officers/employees of central/state government excluded"}
+      ],
+      "exclusions": [
+        "Income tax payers",
+        "Constitutional office holders",
+        "Pensioners with ₹10,000+/month",
+        "Licensed professionals (doctor/lawyer/CA/engineer/architect)",
+        "Institutional landholders",
+        "Regular government employees"
+      ],
+      "documents_required": [
+        {"doc": "Aadhaar card", "mandatory": true, "note": "Required for eKYC"},
+        {"doc": "Land records (Khasra-Khatauni)", "mandatory": true, "note": "Proof of land ownership"},
+        {"doc": "Bank account details", "mandatory": true, "note": "For DBT"},
+        {"doc": "Mobile number", "mandatory": true, "note": "For OTP-based eKYC"}
+      ],
+      "application_channels": ["pmkisan.gov.in (self-registration)", "Common Service Centre (CSC)", "State/UT government portals"],
+      "prerequisites": ["Bank account (PMJDY acceptable)", "Aadhaar linkage"],
+      "ambiguities": [
+        {"field": "land_ceiling", "classification": "ambiguous", "description": "Wikipedia states 2-hectare cap; official site says 'all land-holding farmers' after 2019 expansion. Conflict on whether cap still applies.", "impact": "high"},
+        {"field": "tenant_farmers", "classification": "ambiguous", "description": "Tenant farmers explicitly excluded per Wikipedia but not prominently stated on official portal.", "impact": "medium"}
+      ],
+      "overlaps": ["State farmer schemes (Rythu Bandhu, KALIA) — stacking possible"]
+    },
+    {
+      "scheme_id": "mgnrega",
+      "name": "MGNREGA",
+      "ministry": "Ministry of Rural Development",
+      "benefit": "100 days guaranteed wage employment per household per year. ₹204-₹331/day (state-dependent). Unemployment allowance if work not provided within 15 days.",
+      "eligibility_rules": [
+        {"field": "urban_rural", "operator": "eq", "value": "rural", "criticality": "hard", "source_text": "All adult members of rural households eligible"},
+        {"field": "age", "operator": "gte", "value": 18, "criticality": "hard", "source_text": "Adult members (18+) of rural households"},
+        {"field": "willing_to_do_unskilled_manual_work", "operator": "eq", "value": true, "criticality": "soft", "source_text": "Willing to do unskilled manual work"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar card", "mandatory": false, "note": "Required for DBT wage payment"},
+        {"doc": "Photograph", "mandatory": true, "note": "For job card"},
+        {"doc": "Application to Gram Panchayat", "mandatory": true, "note": "Written application"}
+      ],
+      "application_channels": ["Gram Panchayat (written application)", "Job card issued within 15 days"],
+      "prerequisites": ["None mandatory. Aadhaar for DBT wage payment."],
+      "ambiguities": [
+        {"field": "household_definition", "classification": "ambiguous", "description": "Whether adult members living separately still claim under same household is unclear.", "impact": "medium"},
+        {"field": "peri_urban_classification", "classification": "ambiguous", "description": "Semi-urban/peri-urban residents classified as rural under administrative boundaries — state-specific.", "impact": "high"},
+        {"field": "actual_vs_entitlement", "classification": "ambiguous", "description": "Average actual employment ~45 days vs 100-day guarantee. No mechanism compels states to provide full 100 days.", "impact": "low"}
+      ],
+      "overlaps": []
+    },
+    {
+      "scheme_id": "pmjay",
+      "name": "Ayushman Bharat (PMJAY)",
+      "ministry": "Ministry of Health and Family Welfare / National Health Authority",
+      "benefit": "₹5 lakh/year per family for secondary/tertiary hospitalization. Pre-existing conditions covered from day 1.",
+      "eligibility_rules": [
+        {"field": "secc_2011_eligible", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Based on SECC 2011 deprivation criteria. Rural: D1-D7, Urban: 11 occupational categories."},
+        {"field": "age", "operator": "gte", "value": 70, "criticality": "soft", "source_text": "From 2024, all citizens aged 70+ eligible regardless of income. This is an OR condition with SECC eligibility."}
+      ],
+      "secc_rural_deprivation": {
+        "D1": "One room, kuccha walls/roof",
+        "D2": "No adult member aged 16-59",
+        "D3": "Female-headed household, no adult male 16-59",
+        "D4": "Disabled member, no able-bodied adult",
+        "D5": "SC/ST households",
+        "D6": "No literate adult above 25",
+        "D7": "Landless + manual casual labour"
+      },
+      "secc_urban_occupations": ["Ragpicker", "Beggar", "Domestic worker", "Street vendor", "Construction worker", "Plumber/Mason/Painter", "Washerman/Chowkidar", "Home-based worker", "Cobbler/Handicraft worker", "Transport worker", "Sweeper/Sanitation worker"],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "For identity verification"},
+        {"doc": "Ration card", "mandatory": false, "note": "For SECC identification"},
+        {"doc": "Mobile number", "mandatory": true, "note": "For registration"}
+      ],
+      "application_channels": ["beneficiary.nha.gov.in", "CSC", "Ayushman Mela", "Empaneled hospitals"],
+      "prerequisites": ["Aadhaar linkage"],
+      "ambiguities": [
+        {"field": "secc_2011_staleness", "classification": "ambiguous", "description": "SECC data is 15+ years old. No re-survey done. Families that moved out of poverty still listed; families fallen into poverty post-2011 excluded.", "impact": "critical"},
+        {"field": "no_income_threshold", "classification": "ambiguous", "description": "Eligibility is purely SECC-based, NOT income-based. Contradicts common public understanding.", "impact": "high"},
+        {"field": "age_70_expansion", "classification": "ambiguous", "description": "'Regardless of economic status' — does a billionaire aged 70 qualify? Official language says yes.", "impact": "medium"}
+      ],
+      "overlaps": ["CGHS (govt employees) operates separately", "State schemes (Aarogyasri) run parallel"]
+    },
+    {
+      "scheme_id": "pmay_urban",
+      "name": "PMAY (Urban)",
+      "ministry": "Ministry of Housing & Urban Affairs",
+      "benefit": "Interest subsidy 3-6.5% for 20 years; BLC up to ₹1.5L; AHP ₹1.5L; ISSR ₹1L",
+      "eligibility_rules": [
+        {"field": "urban_rural", "operator": "eq", "value": "urban", "criticality": "hard", "source_text": "Urban housing scheme"},
+        {"field": "owns_house_anywhere", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Should not own a pucca house anywhere in India (any family member)"},
+        {"field": "previously_received_housing_subsidy", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Should not have availed central housing subsidy before"},
+        {"field": "annual_income", "operator": "lte", "value": 1800000, "criticality": "hard", "source_text": "Income categories: EWS ≤3L, LIG 3-6L, MIG-I 6-12L, MIG-II 12-18L"}
+      ],
+      "income_categories": {
+        "EWS": {"max_income": 300000, "subsidy_rate": "6.5%", "loan_ceiling": 600000},
+        "LIG": {"max_income": 600000, "subsidy_rate": "6.5%", "loan_ceiling": 600000},
+        "MIG_I": {"max_income": 1200000, "subsidy_rate": "4%", "loan_ceiling": 900000},
+        "MIG_II": {"max_income": 1800000, "subsidy_rate": "3%", "loan_ceiling": 1200000}
+      },
+      "exclusions": ["Families owning pucca house anywhere in India", "Previous central housing subsidy recipients"],
+      "documents_required": [
+        {"doc": "Aadhaar (all adult family members)", "mandatory": true, "note": "Identity verification"},
+        {"doc": "Income proof/affidavit", "mandatory": true, "note": "Self-declaration accepted"},
+        {"doc": "Bank account", "mandatory": true, "note": "For subsidy disbursal"},
+        {"doc": "Self-declaration of no existing pucca house", "mandatory": true, "note": "Affidavit"}
+      ],
+      "application_channels": ["pmaymis.gov.in", "CSC", "Urban Local Body"],
+      "prerequisites": ["Bank account", "Aadhaar linkage"],
+      "ambiguities": [
+        {"field": "clss_status", "classification": "ambiguous", "description": "CLSS valid until March 2022. Current PMAY-U 2.0 focuses on BLC/AHP/ISSR. Operational status unclear.", "impact": "high"},
+        {"field": "family_definition", "classification": "ambiguous", "description": "Husband, wife, unmarried children. Adult married children = separate family.", "impact": "medium"},
+        {"field": "income_verification", "classification": "ambiguous", "description": "Self-declaration accepted. No standard verification mechanism across states.", "impact": "high"}
+      ],
+      "overlaps": ["PMAY-Gramin (rural) — mutually exclusive by residence; boundary disputes"]
+    },
+    {
+      "scheme_id": "pmuy",
+      "name": "PM Ujjwala Yojana 2.0",
+      "ministry": "Ministry of Petroleum & Natural Gas",
+      "benefit": "Free LPG connection + ₹300/cylinder subsidy (up to 12/year via DBT)",
+      "eligibility_rules": [
+        {"field": "gender", "operator": "eq", "value": "female", "criticality": "hard", "source_text": "LPG connection in the name of adult woman of the household"},
+        {"field": "age", "operator": "gte", "value": 18, "criticality": "hard", "source_text": "Adult women (18+)"},
+        {"field": "bpl_or_priority_category", "operator": "eq", "value": true, "criticality": "hard", "source_text": "BPL households or priority categories: SECC, SC/ST, PMAY-G, AAY, forest dwellers, MBC, tea garden workers, river island dwellers"},
+        {"field": "existing_lpg_in_household", "operator": "eq", "value": false, "criticality": "hard", "source_text": "No existing LPG connection in the household"}
+      ],
+      "priority_categories": ["SECC households", "SC/ST", "PMAY-G beneficiaries", "Antodaya Anna Yojana", "Forest dwellers", "Most Backward Classes", "Tea garden workers", "River island dwellers"],
+      "exclusions": ["Male applicants", "Households with existing LPG connection"],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "Ration card or self-declaration", "mandatory": true, "note": "Migrants can self-declare"},
+        {"doc": "Bank account", "mandatory": true, "note": "For DBT subsidy"},
+        {"doc": "Photograph", "mandatory": true, "note": "For application"}
+      ],
+      "application_channels": ["LPG distributor", "mylpg.in"],
+      "prerequisites": ["Bank account (PMJDY acceptable)", "Aadhaar"],
+      "ambiguities": [
+        {"field": "bpl_definition", "classification": "ambiguous", "description": "No uniform national BPL income threshold. Varies by state. Official site refers to SECC and ration card categories.", "impact": "critical"},
+        {"field": "pmuy_1_vs_2", "classification": "ambiguous", "description": "Who was excluded from 1.0 and eligible for 2.0 not clearly defined beyond 'left out families'.", "impact": "medium"}
+      ],
+      "overlaps": []
+    },
+    {
+      "scheme_id": "pmjdy",
+      "name": "PM Jan Dhan Yojana",
+      "ministry": "Ministry of Finance",
+      "benefit": "Zero-balance savings account, RuPay debit card with ₹2L accidental insurance, overdraft up to ₹10,000",
+      "eligibility_rules": [
+        {"field": "age", "operator": "gte", "value": 10, "criticality": "hard", "source_text": "Any Indian citizen aged 10+ (minors 10+ with guardian)"},
+        {"field": "indian_citizen", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Indian citizens only"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar (preferred)", "mandatory": false, "note": "Alternatives: Voter ID, driving license, PAN, passport, NREGA job card"}
+      ],
+      "application_channels": ["Any bank branch", "Business Correspondent"],
+      "prerequisites": [],
+      "ambiguities": [
+        {"field": "overdraft_eligibility", "classification": "ambiguous", "description": "'Satisfactory operations' not defined by standard metric. Left to bank discretion.", "impact": "low"}
+      ],
+      "overlaps": ["RuPay card provides ₹2L free accidental insurance — same coverage as PMSBY (₹20/year). Double coverage possible."]
+    },
+    {
+      "scheme_id": "apy",
+      "name": "Atal Pension Yojana",
+      "ministry": "Ministry of Finance / PFRDA",
+      "benefit": "Guaranteed pension ₹1,000-₹5,000/month at age 60. Contribution depends on entry age.",
+      "eligibility_rules": [
+        {"field": "age", "operator": "between", "value": [18, 40], "criticality": "hard", "source_text": "Age 18-40 years"},
+        {"field": "bank_account_active", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must have active savings bank account"},
+        {"field": "income_tax_payer", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Income tax payers barred from Oct 2022"},
+        {"field": "statutory_social_security_member", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Not a member of any statutory social security scheme"}
+      ],
+      "exclusions": ["Income tax payers (since Oct 2022)", "Members of EPF/EPS/NPS"],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "Mobile number", "mandatory": true, "note": "For communication"},
+        {"doc": "Bank account", "mandatory": true, "note": "For auto-debit contributions"}
+      ],
+      "application_channels": ["Bank branch", "Online banking", "India Post"],
+      "prerequisites": ["Savings bank account (PMJDY acceptable)"],
+      "ambiguities": [
+        {"field": "income_tax_threshold", "classification": "ambiguous", "description": "Income tax payers barred entirely since Oct 2022. But what if someone filed one year then income dropped below threshold?", "impact": "high"},
+        {"field": "statutory_social_security", "classification": "ambiguous", "description": "EPF/EPS/NPS clearly covered. State-level social security schemes? Unclear.", "impact": "medium"}
+      ],
+      "overlaps": ["Cannot hold both APY and NPS"]
+    },
+    {
+      "scheme_id": "pmsby",
+      "name": "PM Suraksha Bima Yojana",
+      "ministry": "Ministry of Finance",
+      "benefit": "₹2L accidental death/disability cover at ₹20/year premium",
+      "eligibility_rules": [
+        {"field": "age", "operator": "between", "value": [18, 70], "criticality": "hard", "source_text": "Age 18-70 years"},
+        {"field": "bank_account_active", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must have active savings bank account"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Bank account with auto-debit consent", "mandatory": true, "note": "Premium auto-debited"},
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"}
+      ],
+      "application_channels": ["Bank branch", "Net banking"],
+      "prerequisites": ["Savings bank account"],
+      "ambiguities": [
+        {"field": "nri_eligibility", "classification": "ambiguous", "description": "NRI eligibility included in some sources but claim modality unclear.", "impact": "low"},
+        {"field": "partial_disability_definition", "classification": "ambiguous", "description": "Loss of use in one eye/hand/foot — not medically defined in public documents.", "impact": "medium"}
+      ],
+      "overlaps": ["PMJDY RuPay card provides same ₹2L accidental cover for free"]
+    },
+    {
+      "scheme_id": "pmjjby",
+      "name": "PM Jeevan Jyoti Bima Yojana",
+      "ministry": "Ministry of Finance",
+      "benefit": "₹2L life cover (any cause of death) at ₹436/year premium",
+      "eligibility_rules": [
+        {"field": "age", "operator": "between", "value": [18, 50], "criticality": "hard", "source_text": "Age 18-50 years. Renewable until 55 for those enrolled before 50."},
+        {"field": "bank_account_active", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must have active savings bank account"},
+        {"field": "aadhaar_linked_to_bank", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Aadhaar must be linked to bank account"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Bank account with auto-debit", "mandatory": true, "note": "Premium auto-debited"},
+        {"doc": "Aadhaar", "mandatory": true, "note": "Must be linked to bank account"},
+        {"doc": "Nomination form", "mandatory": true, "note": "Nominee details required"}
+      ],
+      "application_channels": ["Bank branch", "Net banking"],
+      "prerequisites": ["Savings bank account"],
+      "ambiguities": [
+        {"field": "suicide_coverage", "classification": "ambiguous", "description": "Suicide not explicitly excluded (unlike PMSBY which is accident-only).", "impact": "low"},
+        {"field": "premium_amount", "classification": "ambiguous", "description": "Originally ₹330/year, raised to ₹436 in 2022. Some sources cite old figure.", "impact": "low"}
+      ],
+      "overlaps": ["Complementary to PMSBY (accident only). Can hold both."]
+    },
+    {
+      "scheme_id": "ssy",
+      "name": "Sukanya Samriddhi Yojana",
+      "ministry": "Ministry of Finance",
+      "benefit": "8.2% p.a. interest (revised quarterly). Maturity 21 years. Min deposit ₹250/year, max ₹1.5L/year. EEE tax status.",
+      "eligibility_rules": [
+        {"field": "child_gender", "operator": "eq", "value": "female", "criticality": "hard", "source_text": "Account for girl child only"},
+        {"field": "child_age", "operator": "lte", "value": 10, "criticality": "hard", "source_text": "Girl child must be under 10 years of age"},
+        {"field": "opener_relationship", "operator": "in", "value": ["parent", "legal_guardian"], "criticality": "hard", "source_text": "Account opened by parent or legal guardian"},
+        {"field": "family_ssy_accounts", "operator": "lte", "value": 2, "criticality": "hard", "source_text": "Maximum 2 accounts per family. Exception: twins/triplets allow 3."}
+      ],
+      "exclusions": ["Male children", "Girls above age 10", "More than 2 accounts per family (except twins/triplets)"],
+      "documents_required": [
+        {"doc": "Birth certificate of girl", "mandatory": true, "note": "Proof of age and gender"},
+        {"doc": "Identity/address proof of parent/guardian", "mandatory": true, "note": "KYC of account opener"}
+      ],
+      "application_channels": ["Post offices", "Authorized bank branches"],
+      "prerequisites": [],
+      "ambiguities": [
+        {"field": "age_grace_period", "classification": "ambiguous", "description": "Some sources say girl up to 11 years old. Not confirmed by official notification.", "impact": "low"},
+        {"field": "nri_status", "classification": "ambiguous", "description": "Account must be closed if girl becomes NRI. No grace period specified.", "impact": "low"},
+        {"field": "legal_guardian", "classification": "ambiguous", "description": "Adoptive parents included? Unclear.", "impact": "low"}
+      ],
+      "overlaps": []
+    },
+    {
+      "scheme_id": "pmmvy",
+      "name": "PM Matru Vandana Yojana",
+      "ministry": "Ministry of Women & Child Development",
+      "benefit": "First child = ₹5,000 (₹3,000 + ₹2,000); Second child (if girl) = ₹6,000",
+      "eligibility_rules": [
+        {"field": "gender", "operator": "eq", "value": "female", "criticality": "hard", "source_text": "Pregnant and lactating women"},
+        {"field": "age", "operator": "gte", "value": 18, "criticality": "hard", "source_text": "Adult women (18+)"},
+        {"field": "pregnant_or_lactating", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must be pregnant or lactating"},
+        {"field": "govt_employee_with_maternity_leave", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Government employees receiving paid maternity leave excluded"},
+        {"field": "meets_category_criteria", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must meet at least one: SC/ST, 40%+ disability, BPL ration card, PMJAY enrolled, e-Shram card, PM-KISAN enrolled, MGNREGA job card, income <8L, AWW/AWH/ASHA, NFSA ration card"}
+      ],
+      "category_criteria_any_of": [
+        "SC/ST caste category",
+        "Disability status >= 40%",
+        "BPL ration card",
+        "Enrolled in PMJAY",
+        "Has e-Shram card",
+        "Enrolled in PM-KISAN (family)",
+        "Has MGNREGA job card",
+        "Annual family income < ₹8,00,000",
+        "Occupation: AWW/AWH/ASHA worker",
+        "Has NFSA ration card"
+      ],
+      "exclusions": ["Government employees with paid maternity leave"],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "Bank account", "mandatory": true, "note": "For DBT"},
+        {"doc": "MCP card", "mandatory": true, "note": "Mother and Child Protection card"},
+        {"doc": "ANC records", "mandatory": true, "note": "Antenatal care records"},
+        {"doc": "Birth certificate", "mandatory": true, "note": "After delivery"}
+      ],
+      "application_channels": ["pmmvy.wcd.gov.in", "Anganwadi Centre"],
+      "prerequisites": ["PMJDY bank account", "Aadhaar"],
+      "ambiguities": [
+        {"field": "income_limit_definition", "classification": "ambiguous", "description": "₹8L 'net family income' with no definition of 'family' or 'net'.", "impact": "high"},
+        {"field": "private_sector_maternity", "classification": "ambiguous", "description": "Private sector employees with maternity benefits — excluded or not? Unclear.", "impact": "medium"},
+        {"field": "benefit_structure_version", "classification": "ambiguous", "description": "Two conflicting benefit structures found (old PMMVY 1.0 vs restructured 2.0).", "impact": "medium"}
+      ],
+      "overlaps": ["State maternity schemes — stacking rules undefined"]
+    },
+    {
+      "scheme_id": "nsap_ignoaps",
+      "name": "NSAP - Indira Gandhi National Old Age Pension Scheme",
+      "ministry": "Ministry of Rural Development",
+      "benefit": "Age 60-79: ₹200/month (central) + state top-up; Age 80+: ₹500/month (central) + state top-up",
+      "eligibility_rules": [
+        {"field": "age", "operator": "gte", "value": 60, "criticality": "hard", "source_text": "Senior citizens aged 60 years and above"},
+        {"field": "bpl_or_destitute", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must belong to BPL household or be destitute"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "BPL certificate/ration card", "mandatory": true, "note": "Proof of BPL status"},
+        {"doc": "Age proof", "mandatory": true, "note": "For age verification"}
+      ],
+      "application_channels": ["Gram Panchayat", "Block Development Office", "State portals"],
+      "prerequisites": ["BPL designation (state-administered)"],
+      "ambiguities": [
+        {"field": "state_topup_variance", "classification": "ambiguous", "description": "Central amounts are ₹200-₹500/month. Effective benefit depends entirely on state top-up (₹0 to ₹1,800). Massive inter-state inequality.", "impact": "critical"},
+        {"field": "bpl_definition", "classification": "ambiguous", "description": "BPL definition varies by state. 'Destitute' not quantitatively defined.", "impact": "critical"},
+        {"field": "transition_to_80plus", "classification": "ambiguous", "description": "Administrative process for transitioning from ₹200 to ₹500 tier at age 80 unclear.", "impact": "low"}
+      ],
+      "overlaps": ["IGNWPS recipients transition to IGNOAPS at age 60"]
+    },
+    {
+      "scheme_id": "nsap_ignwps",
+      "name": "NSAP - Indira Gandhi National Widow Pension Scheme",
+      "ministry": "Ministry of Rural Development",
+      "benefit": "₹300/month (central) + state top-up",
+      "eligibility_rules": [
+        {"field": "marital_status", "operator": "eq", "value": "widow", "criticality": "hard", "source_text": "Widows aged 40-59"},
+        {"field": "age", "operator": "between", "value": [40, 59], "criticality": "hard", "source_text": "Age 40-59 years"},
+        {"field": "bpl_status", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must belong to BPL household"}
+      ],
+      "exclusions": ["Remarried widows", "Widows outside 40-59 age range"],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "BPL certificate/ration card", "mandatory": true, "note": "BPL proof"},
+        {"doc": "Death certificate of spouse", "mandatory": true, "note": "Proof of widowhood"},
+        {"doc": "Age proof", "mandatory": true, "note": "For age verification"}
+      ],
+      "application_channels": ["Gram Panchayat", "Block Development Office", "State portals"],
+      "prerequisites": ["BPL designation"],
+      "ambiguities": [
+        {"field": "widow_to_old_age_transition", "classification": "ambiguous", "description": "Transition from IGNWPS to IGNOAPS at age 60 — administrative process unclear.", "impact": "medium"},
+        {"field": "bpl_definition", "classification": "ambiguous", "description": "BPL definition varies by state.", "impact": "critical"}
+      ],
+      "overlaps": ["Transitions to IGNOAPS at age 60"]
+    },
+    {
+      "scheme_id": "nsap_igndps",
+      "name": "NSAP - Indira Gandhi National Disability Pension Scheme",
+      "ministry": "Ministry of Rural Development",
+      "benefit": "₹300/month (central) + state top-up",
+      "eligibility_rules": [
+        {"field": "age", "operator": "between", "value": [18, 59], "criticality": "hard", "source_text": "Age 18-59 years"},
+        {"field": "disability_percentage", "operator": "gte", "value": 80, "criticality": "hard", "source_text": "80% or more disability. AMBIGUITY: some sources say 40%."},
+        {"field": "bpl_status", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must belong to BPL household"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "BPL certificate/ration card", "mandatory": true, "note": "BPL proof"},
+        {"doc": "Disability certificate", "mandatory": true, "note": "From certified medical authority"},
+        {"doc": "Age proof", "mandatory": true, "note": "For age verification"}
+      ],
+      "application_channels": ["Gram Panchayat", "Block Development Office", "State portals"],
+      "prerequisites": ["BPL designation", "Official disability certificate"],
+      "ambiguities": [
+        {"field": "disability_threshold", "classification": "ambiguous", "description": "80% vs 40% disability threshold — conflicting sources. Needs verification.", "impact": "critical"},
+        {"field": "bpl_definition", "classification": "ambiguous", "description": "BPL definition varies by state.", "impact": "critical"}
+      ],
+      "overlaps": []
+    },
+    {
+      "scheme_id": "nsap_nfbs",
+      "name": "NSAP - National Family Benefit Scheme",
+      "ministry": "Ministry of Rural Development",
+      "benefit": "₹20,000 one-time lump sum",
+      "eligibility_rules": [
+        {"field": "primary_breadwinner_death", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Death of primary breadwinner of BPL household"},
+        {"field": "deceased_age", "operator": "between", "value": [18, 59], "criticality": "hard", "source_text": "Deceased was aged 18-59"},
+        {"field": "bpl_status", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must belong to BPL household"}
+      ],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Of applicant"},
+        {"doc": "Death certificate", "mandatory": true, "note": "Of primary breadwinner"},
+        {"doc": "BPL certificate/ration card", "mandatory": true, "note": "BPL proof"},
+        {"doc": "Relationship proof", "mandatory": true, "note": "To deceased"}
+      ],
+      "application_channels": ["Gram Panchayat", "Block Development Office"],
+      "prerequisites": ["BPL designation"],
+      "ambiguities": [
+        {"field": "primary_breadwinner_definition", "classification": "ambiguous", "description": "Not quantitatively defined. Who qualifies as 'primary breadwinner' in a dual-income household?", "impact": "medium"},
+        {"field": "bpl_definition", "classification": "ambiguous", "description": "BPL definition varies by state.", "impact": "critical"}
+      ],
+      "overlaps": []
+    },
+    {
+      "scheme_id": "pm_vishwakarma",
+      "name": "PM Vishwakarma",
+      "ministry": "Ministry of MSME",
+      "benefit": "Training stipend ₹500/day, toolkit ₹15,000, collateral-free loan ₹1L (Stage 1) then ₹2L (Stage 2) at 5%",
+      "eligibility_rules": [
+        {"field": "occupation", "operator": "in", "value": ["carpenter", "boat_maker", "armourer", "blacksmith", "hammer_tool_kit_maker", "locksmith", "goldsmith", "potter", "sculptor", "cobbler", "mason", "basket_mat_broom_maker", "doll_toy_maker", "barber", "garland_maker", "washerman", "tailor", "fishing_net_maker"], "criticality": "hard", "source_text": "Must practice one of 18 traditional trades"},
+        {"field": "age", "operator": "gte", "value": 18, "criticality": "hard", "source_text": "Minimum 18 years of age"},
+        {"field": "in_formal_employment", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Not in formal/regular employment"},
+        {"field": "family_member_already_enrolled", "operator": "eq", "value": false, "criticality": "hard", "source_text": "Only one member per family can enroll"}
+      ],
+      "eighteen_trades": ["Carpenter", "Boat Maker", "Armourer", "Blacksmith", "Hammer/Tool Kit Maker", "Locksmith", "Goldsmith", "Potter", "Sculptor", "Cobbler", "Mason", "Basket/Mat/Broom Maker", "Doll/Toy Maker", "Barber", "Garland Maker", "Washerman", "Tailor", "Fishing Net Maker"],
+      "exclusions": ["Formally employed individuals", "More than one family member"],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "Mobile number", "mandatory": true, "note": "For registration"},
+        {"doc": "Bank account", "mandatory": true, "note": "For DBT"},
+        {"doc": "Ration card/family ID", "mandatory": true, "note": "Family verification"},
+        {"doc": "Gram Panchayat verification", "mandatory": true, "note": "Occupation verification at GP level"}
+      ],
+      "application_channels": ["pmvishwakarma.gov.in", "CSC"],
+      "prerequisites": ["Bank account", "Aadhaar"],
+      "ambiguities": [
+        {"field": "family_definition", "classification": "ambiguous", "description": "Family = husband, wife, minor children. Adult sons in same household practicing same trade — unclear.", "impact": "medium"},
+        {"field": "formal_employment_definition", "classification": "ambiguous", "description": "'Not in formal employment' — wage threshold or contractual status not defined.", "impact": "high"},
+        {"field": "caste_vs_occupation", "classification": "ambiguous", "description": "Officially occupation-based, not caste-based. But GP-level verification may apply caste screening.", "impact": "high"}
+      ],
+      "overlaps": ["MUDRA — overlapping micro-credit, no bar on dual enrollment"]
+    },
+    {
+      "scheme_id": "pm_svanidhi",
+      "name": "PM SVANidhi",
+      "ministry": "Ministry of Housing & Urban Affairs",
+      "benefit": "Working capital loans ₹10K/₹20K/₹50K at 7% with 7% subsidy (near-zero cost). Digital transaction incentive up to ₹1,200/year.",
+      "eligibility_rules": [
+        {"field": "occupation", "operator": "eq", "value": "street_vendor", "criticality": "hard", "source_text": "Must be a street vendor"},
+        {"field": "urban_rural", "operator": "eq", "value": "urban", "criticality": "hard", "source_text": "Urban street vendors only"},
+        {"field": "has_vending_credential", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Must have vending certificate, ULB recommendation, surveyed in vendor survey, or self-certified with ULB verification"}
+      ],
+      "vending_credentials_any_of": ["Vending certificate", "ULB recommendation letter", "Surveyed in town vending survey", "Self-certification verified by ULB"],
+      "exclusions": [],
+      "documents_required": [
+        {"doc": "Aadhaar", "mandatory": true, "note": "Identity verification"},
+        {"doc": "Mobile number", "mandatory": true, "note": "For registration"},
+        {"doc": "Bank account", "mandatory": true, "note": "For loan disbursal"},
+        {"doc": "Vending certificate/ULB letter", "mandatory": true, "note": "Proof of vending status"}
+      ],
+      "application_channels": ["pmsvanidhi.mohua.gov.in", "Lending institutions", "CSC"],
+      "prerequisites": ["Bank account", "Aadhaar"],
+      "ambiguities": [
+        {"field": "street_vendor_definition", "classification": "ambiguous", "description": "Hawker vs vendor distinctions inconsistent across cities.", "impact": "medium"},
+        {"field": "unsurveyed_vendors", "classification": "ambiguous", "description": "Many vendors not in ULB surveys (especially post-COVID migrants).", "impact": "high"},
+        {"field": "loan_amounts", "classification": "ambiguous", "description": "Stage 2/3 loan amounts — some sources cite old pre-2022 figures.", "impact": "low"}
+      ],
+      "overlaps": []
+    },
+    {
+      "scheme_id": "samagra_shiksha",
+      "name": "Samagra Shiksha Abhiyan",
+      "ministry": "Ministry of Education",
+      "benefit": "Uniforms ₹600/year, free textbooks, CWSN ₹3,500/year, KGBV residential + ₹1,500/quarter",
+      "eligibility_rules": [
+        {"field": "enrolled_in_govt_or_aided_school", "operator": "eq", "value": true, "criticality": "hard", "source_text": "Students in government or government-aided schools, pre-primary to Class 12"},
+        {"field": "child_with_special_needs", "operator": "eq", "value": true, "criticality": "soft", "source_text": "CWSN get ₹3,500/year + inclusive education support. This is an additional benefit, not a base requirement."},
+        {"field": "girl_in_kgbv", "operator": "eq", "value": true, "criticality": "soft", "source_text": "Girls in Kasturba Gandhi Balika Vidyalaya (Classes 6-12) get residential schooling."},
+        {"field": "out_of_school_child", "operator": "eq", "value": true, "criticality": "soft", "source_text": "Out-of-school children under 14 eligible for bridge courses."}
+      ],
+      "note": "Institutional/supply-side scheme. Benefits flow through school enrollment, not individual application. Different model from other schemes.",
+      "exclusions": ["Private unaided school students"],
+      "documents_required": [
+        {"doc": "School enrollment", "mandatory": true, "note": "Automatic through enrollment"},
+        {"doc": "Aadhaar", "mandatory": false, "note": "For DBT components"}
+      ],
+      "application_channels": ["School enrollment (automatic)", "KGBV via District Education Officer"],
+      "prerequisites": ["School enrollment"],
+      "ambiguities": [
+        {"field": "ecce_coverage", "classification": "ambiguous", "description": "Pre-primary (ECCE) coverage varies heavily by state.", "impact": "medium"},
+        {"field": "aided_school_definition", "classification": "ambiguous", "description": "Private unaided NOT covered. Definition of 'aided' varies.", "impact": "medium"},
+        {"field": "entitlement_consistency", "classification": "ambiguous", "description": "States vs central norm inconsistent on uniform entitlements.", "impact": "low"}
+      ],
+      "overlaps": []
+    }
+  ],
+  "prerequisite_chains": {
+    "pmjdy": ["pmsby", "pmjjby", "apy", "pm_kisan_dbt", "pmmvy_dbt", "mgnrega_wages", "pmuy_dbt"],
+    "aadhaar": ["all_schemes"],
+    "bpl_status": ["nsap_ignoaps", "nsap_ignwps", "nsap_igndps", "pmuy_partial"],
+    "secc_2011": ["pmjay", "pmay_gramin"]
+  },
+  "cross_scheme_conflicts": [
+    {"scheme_a": "pmjdy", "scheme_b": "pmsby", "conflict": "PMJDY RuPay card provides ₹2L free accidental insurance — same as PMSBY (₹20/year). Double coverage possible."},
+    {"scheme_a": "pmay_urban", "scheme_b": "pmay_gramin", "conflict": "Mutually exclusive by residence; urban-rural boundary disputes create eligibility gaps."},
+    {"scheme_a": "pm_vishwakarma", "scheme_b": "mudra", "conflict": "Overlapping micro-credit for small businesses. No bar on dual enrollment."},
+    {"scheme_a": "pmmvy", "scheme_b": "state_maternity", "conflict": "Stacking rules for central + state maternity benefits undefined."},
+    {"scheme_a": "apy", "scheme_b": "nps", "conflict": "Same person cannot be in both APY and NPS."}
+  ]
+}

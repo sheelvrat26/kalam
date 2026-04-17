@@ -1,0 +1,179 @@
+{
+  "_meta": {
+    "description": "Static slot classification table. Determines extraction path at design time, not runtime.",
+    "tiers": {
+      "structured": "Regex + dictionary. Binary match — escalates on any ambiguity.",
+      "categorical": "Dictionary lookup with synonym expansion. Escalates on no match.",
+      "freeform": "Always LLM. Context-dependent, euphemisms, narrative descriptions."
+    },
+    "source": "model_chat_hinglish_nlu.md + model_chat_phonetic_trie_eval.md consensus"
+  },
+  "slots": {
+    "age": {
+      "tier": "structured",
+      "method": "regex",
+      "type": "int",
+      "range": [1, 130],
+      "escalation_trigger": "non-numeric or ambiguous ('around 60', 'retirement age')",
+      "critical_for": ["mgnrega", "pmjdy", "apy", "pmsby", "pmjjby", "nsap_ignoaps"]
+    },
+    "gender": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "enum",
+      "values": ["male", "female", "other"],
+      "escalation_trigger": "no match in dictionary",
+      "critical_for": ["pmuy", "pmmvy", "ssy"]
+    },
+    "marital_status": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "enum",
+      "values": ["single", "married", "widow", "divorced", "separated"],
+      "reason": "euphemisms ('pati nahi rahe'), context-dependent",
+      "critical_for": ["nsap_ignwps"]
+    },
+    "state": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "string",
+      "escalation_trigger": "no match — infer from city names",
+      "critical_for": []
+    },
+    "urban_rural": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "enum",
+      "values": ["urban", "rural", "peri-urban"],
+      "escalation_trigger": "no match, peri-urban ambiguity",
+      "critical_for": ["mgnrega", "pmay_urban", "pm_svanidhi"]
+    },
+    "occupation": {
+      "tier": "freeform",
+      "method": "llm_with_dict_preflight",
+      "type": "string",
+      "reason": "informal descriptions ('thela lagata hoon', 'lohar ka kaam karta hoon'). Dictionary catches exact matches, LLM handles descriptions.",
+      "critical_for": ["pm_kisan", "pm_vishwakarma", "pm_svanidhi"]
+    },
+    "annual_income": {
+      "tier": "structured",
+      "method": "regex",
+      "type": "int",
+      "escalation_trigger": "relative terms ('bahut kam'), range expressions, monthly/annual ambiguity",
+      "critical_for": ["pmay_urban", "apy"]
+    },
+    "income_tax_payer": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "bool",
+      "escalation_trigger": "ambiguous statement",
+      "critical_for": ["pm_kisan", "apy"]
+    },
+    "bpl_status": {
+      "tier": "categorical",
+      "method": "dictionary_with_llm_fallback",
+      "type": "bool",
+      "escalation_trigger": "ambiguous self-declaration, unclear card type",
+      "critical_for": ["pmuy", "nsap_ignoaps", "nsap_ignwps", "nsap_igndps"]
+    },
+    "ration_card_type": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "enum",
+      "values": ["AAY", "PHH", "APL"],
+      "escalation_trigger": "no match, user unsure of card type",
+      "critical_for": ["pmuy"]
+    },
+    "caste_category": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "enum",
+      "values": ["general", "obc", "obc_creamy", "sc", "st", "ews"],
+      "escalation_trigger": "creamy layer ambiguity, 'backward' without specifying OBC",
+      "critical_for": ["pmmvy"]
+    },
+    "land_ownership_acres": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "float",
+      "reason": "ownership vs cultivation, unit variations by state, joint family land",
+      "critical_for": ["pm_kisan"]
+    },
+    "has_bank_account": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "bool",
+      "escalation_trigger": "unclear possession",
+      "critical_for": ["pmjdy", "apy", "pmsby", "pmjjby"]
+    },
+    "has_aadhaar": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "bool",
+      "escalation_trigger": "unclear",
+      "critical_for": []
+    },
+    "disability_percentage": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "int",
+      "range": [0, 100],
+      "reason": "users describe disability, rarely know percentage",
+      "critical_for": ["nsap_igndps"]
+    },
+    "pregnant_or_lactating": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "bool",
+      "reason": "euphemisms ('pet se hoon'), cultural sensitivity",
+      "critical_for": ["pmmvy"]
+    },
+    "child_gender": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "enum",
+      "values": ["male", "female"],
+      "critical_for": ["ssy"]
+    },
+    "child_age": {
+      "tier": "structured",
+      "method": "regex",
+      "type": "int",
+      "range": [0, 25],
+      "critical_for": ["ssy"]
+    },
+    "owns_house_anywhere": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "bool",
+      "reason": "narrative descriptions, pucca vs kachcha distinction",
+      "critical_for": ["pmay_urban"]
+    },
+    "has_vending_credential": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "bool",
+      "critical_for": ["pm_svanidhi"]
+    },
+    "existing_lpg_in_household": {
+      "tier": "categorical",
+      "method": "dictionary",
+      "type": "bool",
+      "critical_for": ["pmuy"]
+    },
+    "in_formal_employment": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "bool",
+      "reason": "formal vs informal employment is context-dependent",
+      "critical_for": ["pm_vishwakarma", "apy"]
+    },
+    "secc_2011_eligible": {
+      "tier": "freeform",
+      "method": "llm",
+      "type": "bool",
+      "reason": "most users don't know their SECC status",
+      "critical_for": ["pmjay"]
+    }
+  }
+}

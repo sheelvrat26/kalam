@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalam | AI Scheme Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- 3D Parallax Background Elements -->
+    <div class="parallax-container" id="parallax-container">
+        <div class="glass-card decor-img img-single">
+            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=3000&auto=format&fit=crop&q=100"
+                alt="Silver wave">
+        </div>
+    </div>
+
+    <!-- Main UI Container -->
+    <main class="app-container">
+        <header class="header">
+            <h1 class="metallic-text">KALAM.</h1>
+            <p class="subtitle">Government Scheme Eligibility Checker</p>
+        </header>
+
+        <section class="chat-glass-panel">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be injected here -->
+                <div class="message kalam">
+                    <div class="bubble">Loading Kalam...</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="user-input" class="soft-input interactive" placeholder="Type your response..."
+                    autocomplete="off">
+                <button id="send-button" class="pill-button liquid-metal interactive">
+                    <span class="button-content">SEND</span>
+                    <div class="specular-highlight"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Modal (Hidden by default) -->
+        <div id="results-modal" class="glass-modal hidden">
+            <div class="modal-content">
+                <h2 class="metallic-text">Eligibility Results</h2>
+                <div id="results-content"></div>
+                <button id="close-modal" class="pill-button liquid-metal interactive" style="margin-top: 2rem;">
+                    <span class="button-content">CLOSE</span>
+                    <div class="specular-highlight"></div>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>
