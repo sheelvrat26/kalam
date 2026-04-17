@@ -32,11 +32,24 @@ PM-KISAN, MGNREGA, Ayushman Bharat, PMAY (Urban + Gramin), PM Ujjwala, PM Jan Dh
 ```bash
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # fill in ANTHROPIC_API_KEY (and GEMINI_API_KEY if used)
+cp .env.example .env
+# Fill in at least ONE key — Kalam tries: Gemini -> GitHub Models -> Anthropic
 python -m uvicorn interface.server:app --reload
 ```
 
 Then open `http://localhost:8000`.
+
+### LLM providers
+
+The NLU + explanation layer falls through three providers in order. Set whichever you have:
+
+| Env var | Provider | How to get it |
+|---|---|---|
+| `GEMINI_API_KEY` | Google Gemini | aistudio.google.com/apikey |
+| `GITHUB_TOKEN` | GitHub Models (free tier) | github.com/settings/tokens — any PAT with default scopes |
+| `ANTHROPIC_API_KEY` | Anthropic Claude | console.anthropic.com |
+
+Requires Python 3.10+.
 
 ## Project layout
 
